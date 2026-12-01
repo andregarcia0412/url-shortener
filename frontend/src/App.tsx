@@ -1,17 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { healthService } from "./api/health.service";
+import { LinkService } from "./api/link.service";
+import { Button } from "./components/Button";
+import { ErrorMessage } from "./components/ErrorMessage";
 import { Header } from "./components/Header";
 import { Input } from "./components/Input";
-import { Button } from "./components/Button";
-import { UrlSchema } from "./validations/url.schema";
-import { ErrorMessage } from "./components/ErrorMessage";
-import { LinkService } from "./api/link.service";
 import { ResultCard } from "./components/ResultCard";
+import { UrlSchema } from "./validations/url.schema";
 
 function App() {
   const [text, setText] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [shortenedUrl, setShortenedUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    const pingHealth = async () => {
+      await healthService.ping();
+    };
+
+    pingHealth();
+  }, []);
 
   const handleSubmit = async () => {
     const parsed = UrlSchema.safeParse({ url: text });
