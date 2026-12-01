@@ -6,7 +6,7 @@ export class ReturnLinkDto {
   originalUrl: string;
 
   @ApiProperty()
-  shortCode: string;
+  shortUrl: string;
 
   @ApiProperty()
   clickAmount: number;
@@ -25,7 +25,7 @@ export class ReturnLinkDto {
     updatedAt: Date,
   ) {
     this.originalUrl = originalUrl;
-    this.shortCode = shortenedUrl;
+    this.shortUrl = shortenedUrl;
     this.clickAmount = clickAmount;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;

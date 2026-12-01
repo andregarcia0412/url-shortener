@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getErrorMessage } from "./api/get-error-message";
 import { healthService } from "./api/health.service";
 import { LinkService } from "./api/link.service";
 import { Button } from "./components/Button";
@@ -33,14 +34,13 @@ function App() {
     setErrorMessage(null);
     setLoading(true);
     try {
-      const { shortCode } = await LinkService.generateShortUrl({
+      const { shortUrl } = await LinkService.generateShortUrl({
         originalUrl: parsed.data?.url,
       });
 
-      setShortenedUrl(shortCode);
-      console.log(shortCode);
+      setShortenedUrl(shortUrl);
     } catch (e) {
-      setErrorMessage(e instanceof Error ? e.message : "Unknown Error");
+      setErrorMessage(getErrorMessage(e, { 400: "Invalid URL" }));
     } finally {
       setLoading(false);
     }
@@ -72,11 +72,7 @@ function App() {
                 }}
               >
                 <Input text={text} setText={setText} />
-                <Button
-                  text="Shorten"
-                  loading={loading}
-                  type="submit"
-                />
+                <Button text="Shorten" loading={loading} type="submit" />
               </form>
 
               {errorMessage && <ErrorMessage message={errorMessage} />}

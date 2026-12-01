@@ -4,7 +4,7 @@ export type CreateLinkDto = {
 
 export type ReturnLinkDto = {
   originalUrl: string;
-  shortCode: string;
+  shortUrl: string;
   clickAmount: number;
   createdAt: Date;
   updatedAt: Date;
