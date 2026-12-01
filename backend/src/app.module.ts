@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { DatabaseModule } from './shared/database/database.module';
-import Joi from 'joi';
-import { LinkModule } from './modules/link/link.module';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import Joi from 'joi';
+import { HealthModule } from './modules/health/health.module';
+import { LinkModule } from './modules/link/link.module';
+import { DatabaseModule } from './shared/database/database.module';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { APP_GUARD } from '@nestjs/core';
       inject: [ConfigService],
     }),
     DatabaseModule,
+    HealthModule,
     LinkModule,
   ],
   providers: [
