@@ -33,12 +33,12 @@ function App() {
     setErrorMessage(null);
     setLoading(true);
     try {
-      const { shortCode } = await LinkService.generateShortUrl({
+      const { shortUrl } = await LinkService.generateShortUrl({
         originalUrl: parsed.data?.url,
       });
 
-      setShortenedUrl(shortCode);
-      console.log(shortCode);
+      setShortenedUrl(shortUrl);
+      console.log(shortUrl);
     } catch (e) {
       setErrorMessage(e instanceof Error ? e.message : "Unknown Error");
     } finally {
@@ -72,11 +72,7 @@ function App() {
                 }}
               >
                 <Input text={text} setText={setText} />
-                <Button
-                  text="Shorten"
-                  loading={loading}
-                  type="submit"
-                />
+                <Button text="Shorten" loading={loading} type="submit" />
               </form>
 
               {errorMessage && <ErrorMessage message={errorMessage} />}
