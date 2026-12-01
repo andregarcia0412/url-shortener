@@ -133,7 +133,7 @@ The API runs at `http://localhost:3000` and Swagger at `http://localhost:3000/ap
 
 ```bash
 cd frontend
-cp .env.example .env      # VITE_API_URL=http://localhost:3000/api/v1
+cp .env.example .env      # API_PROXY_TARGET=http://localhost:3000
 npm install
 npm run dev
 ```
@@ -167,7 +167,7 @@ All of them are validated at startup by a **Joi** schema — if anything is miss
 
 | Variable | Description | Example |
 | --- | --- | --- |
-| `VITE_API_URL` | API base URL | `http://localhost:3000/api/v1` |
+| `API_PROXY_TARGET` | Backend the Vite dev server proxies `/api/*` and `/{8-char code}` to (dev only; the app always calls the relative `/api/v1`) | `http://localhost:3000` |
 
 ---
 

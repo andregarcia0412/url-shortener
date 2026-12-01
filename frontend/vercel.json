@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://url-shortener-backend-f3tm.onrender.com/api/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:code([A-Za-z0-9]{8})",
+      "destination": "https://url-shortener-backend-f3tm.onrender.com/:code"
+    }
+  ]
+}
