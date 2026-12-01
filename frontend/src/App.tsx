@@ -28,10 +28,9 @@ function App() {
     if (!parsed.success) {
       setErrorMessage(parsed.error.issues[0].message);
       return;
-    } else {
-      setErrorMessage(null);
     }
 
+    setErrorMessage(null);
     setLoading(true);
     try {
       const { shortCode } = await LinkService.generateShortUrl({
@@ -67,14 +66,13 @@ function App() {
               <form
                 className="flex items-center gap-2"
                 onSubmit={(e) => {
-                  e.preventDefault;
+                  e.preventDefault();
                   handleSubmit();
                 }}
               >
                 <Input text={text} setText={setText} />
                 <Button
                   text="Shorten"
-                  onClick={handleSubmit}
                   loading={loading}
                   type="submit"
                 />

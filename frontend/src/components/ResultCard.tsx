@@ -12,7 +12,7 @@ export const ResultCard = ({ url, onReturnClick }: ResultCardProps) => {
     <article className="flex flex-col p-4 gap-2 bg-surface border rounded-xl border-neutral-800">
       <p className="text-xs text-accent">YOUR SHORT LINK</p>
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <h2 className="text-accent-300 text-2xl">{url}</h2>
         <Button
           text="Copy"

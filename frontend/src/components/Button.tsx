@@ -2,7 +2,7 @@ import ring from "../assets/ring.svg";
 
 type ButtonProps = {
   text: string;
-  onClick: () => void;
+  onClick?: () => void;
   icon?: string;
   loading?: boolean;
   type?: "button" | "submit" | "reset";
