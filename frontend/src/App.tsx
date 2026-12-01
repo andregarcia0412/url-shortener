@@ -49,10 +49,10 @@ function App() {
   return (
     <>
       <Header />
-      <main className="flex flex-col items-center min-h-screen bg-bg text-ink">
-        <section className="flex flex-col w-fit gap-4">
+      <main className="flex flex-col items-center min-h-dvh bg-bg text-ink px-4 pt-12 sm:pt-24">
+        <section className="flex flex-col w-full max-w-xl gap-4">
           <div>
-            <h1 className="text-[42px] font-semibold text-ink">
+            <h1 className="text-3xl sm:text-[42px] font-semibold text-ink">
               Shorten a link.
             </h1>
             <p className="text-[16px] text-muted">
@@ -64,7 +64,8 @@ function App() {
           {!shortenedUrl ? (
             <article className="flex flex-col gap-2">
               <form
-                className="flex items-center gap-2"
+                className="flex flex-col sm:flex-row sm:items-center gap-2"
+                noValidate
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSubmit();

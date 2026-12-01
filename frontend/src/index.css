@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+body {
+  background-color: var(--color-bg);
+}
+
 @theme {
   --color-bg: #161826;
   --color-surface: #232532;
