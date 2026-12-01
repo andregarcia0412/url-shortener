@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getErrorMessage } from "./api/get-error-message";
 import { healthService } from "./api/health.service";
 import { LinkService } from "./api/link.service";
 import { Button } from "./components/Button";
@@ -38,9 +39,8 @@ function App() {
       });
 
       setShortenedUrl(shortUrl);
-      console.log(shortUrl);
     } catch (e) {
-      setErrorMessage(e instanceof Error ? e.message : "Unknown Error");
+      setErrorMessage(getErrorMessage(e, { 400: "Invalid URL" }));
     } finally {
       setLoading(false);
     }
