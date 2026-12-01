@@ -12,10 +12,7 @@ async function bootstrap() {
   const prefix = 'api/v1';
 
   app.setGlobalPrefix(prefix, {
-    exclude: [
-      { path: ':shortCode', method: RequestMethod.GET },
-      { path: 'health', method: RequestMethod.GET },
-    ],
+    exclude: [{ path: ':shortCode', method: RequestMethod.GET }],
   });
   app.useGlobalPipes(
     new ValidationPipe({

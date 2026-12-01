@@ -7,7 +7,7 @@ import { HealthService } from './health.service';
 export class HealthController {
   constructor(private readonly healthService: HealthService) {}
 
-  @Get('/')
+  @Get('/live')
   @ApiOkResponse({ type: HealthResponseDto })
   health(): HealthResponseDto {
     return this.healthService.health();
